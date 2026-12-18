@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>المحاضرات</title>
-<meta name="claude:search" content="موقع محاضرات بالأبيض والأسود. أي حد يقدر يضيف محاضرة (عنوان ووصف ورابط) ويظهر اسم اللي أضافها، والناس تشترك وتتابع المحاضرات ويظهر مين المشتركين ومين شاهد كل محاضرة. فيه لايت مود ودارك مود.">
+<title>Lectures</title>
+<meta name="claude:search" content="A black and white lectures site. Anyone can add a lecture (title, description, link) and the person who added it is shown. People subscribe and follow lectures, and you can see who is subscribed and who watched each lecture. Has search, light mode and dark mode.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#fff;--fg:#000;--mut:#666;--line:#d8d8d8;--card:#f6f6f6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--fg:#fff;--mut:#9a9a9a;--line:#2e2e2e;--card:#111;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#000;--fg:#fff;--mut:#9a9a9a;--line:#2e2e2e;--card:#111;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
 main{max-width:720px;margin:0 auto;padding:16px}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:16px}
 h1{font-size:1.5rem;margin:0}
@@ -30,18 +30,18 @@ input,textarea{width:100%;margin-bottom:8px;border-color:var(--line)}
 </head>
 <body>
 <main>
-<header><h1>المحاضرات</h1><button id="theme" aria-label="تغيير الوضع">◐</button></header>
+<header><h1>Lectures</h1><button id="theme" aria-label="Toggle light/dark mode">◐</button></header>
 <div id="note" class="card mut" style="display:none"></div>
-<div class="stats"><div class="card"><b id="nL">0</b><span class="mut">محاضرات</span></div><div class="card"><b id="nS">0</b><span class="mut">مشتركين</span></div></div>
-<div class="row" style="margin-top:12px"><button id="sub" class="solid">اشترك</button><button id="add">+ إضافة محاضرة</button></div>
+<div class="stats"><div class="card"><b id="nL">0</b><span class="mut">Lectures</span></div><div class="card"><b id="nS">0</b><span class="mut">Subscribers</span></div></div>
+<div class="row" style="margin-top:12px"><button id="sub" class="solid">Subscribe</button><button id="add">+ Add lecture</button></div>
 <div id="form" class="card" style="margin-top:12px">
-<input id="t" placeholder="عنوان المحاضرة" maxlength="120">
-<textarea id="d" rows="3" placeholder="وصف مختصر" maxlength="500"></textarea>
-<input id="u" placeholder="رابط المحاضرة (https://...)" dir="ltr">
-<div class="row"><button id="save" class="solid">نشر</button><button id="cancel">إلغاء</button></div>
+<input id="t" placeholder="Lecture title" maxlength="120">
+<textarea id="d" rows="3" placeholder="Short description" maxlength="500"></textarea>
+<input id="u" placeholder="Lecture link (https://...)" dir="ltr">
+<div class="row"><button id="save" class="solid">Post</button><button id="cancel">Cancel</button></div>
 </div>
-<h2>المشتركين</h2><div id="subs" class="row"></div>
-<h2>المحاضرات</h2><input id="q" type="search" placeholder="🔍 ابحث بالعنوان أو الوصف أو اسم المحاضر"><div id="list"></div>
+<h2>Subscribers</h2><div id="subs" class="row"></div>
+<h2>Lectures</h2><input id="q" type="search" placeholder="🔍 Search by title, description or lecturer"><div id="list"></div>
 </main>
 <script>
 (function(){
@@ -50,7 +50,7 @@ try{var st=localStorage.getItem("theme");if(st)root.setAttribute("data-theme",st
 $("theme").onclick=function(){var dark=root.getAttribute("data-theme")?root.getAttribute("data-theme")==="dark":matchMedia("(prefers-color-scheme:dark)").matches;var n=dark?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}};
 var db,user,uid,names={},lectures=[],subs=[],views={};
 function note(t){var n=$("note");n.textContent=t;n.style.display="block"}
-function nm(id){return names[id]||"مستخدم"}
+function nm(id){return names[id]||"Someone"}
 function mk(tag,text,cls){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
 async function resolve(ids){
   try{var u=Array.from(new Set(ids)).filter(Boolean);if(!u.length||!user)return;var ps=await user.profiles(u);u.forEach(function(i){names[i]=(ps[i]&&ps[i].name)||""})}catch(e){}
@@ -60,30 +60,30 @@ async function render(){
   var ids=[].concat(subs,lectures.map(function(l){return l.authorId}),Object.keys(views));
   await resolve(ids);
   $("nL").textContent=lectures.length;$("nS").textContent=subs.length;
-  var isSub=subs.indexOf(uid)>-1;$("sub").textContent=isSub?"إلغاء الاشتراك":"اشترك";
+  var isSub=subs.indexOf(uid)>-1;$("sub").textContent=isSub?"Unsubscribe":"Subscribe";
   var s=$("subs");s.textContent="";
-  if(!subs.length)s.appendChild(mk("span","مفيش مشتركين لسه","mut"));
-  subs.forEach(function(i){s.appendChild(mk("span",nm(i)+(i===uid?" (أنت)":""),"chip"))});
+  if(!subs.length)s.appendChild(mk("span","No subscribers yet","mut"));
+  subs.forEach(function(i){s.appendChild(mk("span",nm(i)+(i===uid?" (you)":""),"chip"))});
   var l=$("list");l.textContent="";
   var q=$("q").value.trim().toLowerCase();var shown=lectures.filter(function(x){return !q||((x.title||"")+" "+(x.desc||"")+" "+nm(x.authorId)).toLowerCase().indexOf(q)>-1});
-  if(!shown.length)l.appendChild(mk("div",lectures.length?"مفيش نتايج للبحث ده.":"لسه مفيش محاضرات. أضف أول واحدة!","card mut"));
+  if(!shown.length)l.appendChild(mk("div",lectures.length?"No results for that search.":"No lectures yet. Add the first one!","card mut"));
   shown.forEach(function(x){
     var c=mk("div",null,"card");
     c.appendChild(mk("strong",x.title));
     if(x.desc)c.appendChild(mk("div",x.desc));
-    c.appendChild(mk("div","أضافها: "+nm(x.authorId)+" · "+new Date(x.at).toLocaleDateString("ar-EG"),"mut"));
+    c.appendChild(mk("div","Added by "+nm(x.authorId)+" · "+new Date(x.at).toLocaleDateString("en-US"),"mut"));
     var w=watchers(x.id);
-    c.appendChild(mk("div","شاهدها ("+w.length+"): "+(w.length?w.map(nm).join("، "):"لسه حد"),"mut"));
+    c.appendChild(mk("div","Watched by ("+w.length+"): "+(w.length?w.map(nm).join(", "):"nobody yet"),"mut"));
     var r=mk("div",null,"row");r.style.marginTop="8px";
     var seen=views[uid]&&views[uid][x.id];
-    var b=mk("button",seen?"✓ شاهدتها":"شاهد / علّم كمشاهدة","solid");
+    var b=mk("button",seen?"✓ Watched":"Watch / mark as watched","solid");
     b.onclick=function(){
       if(/^https:\/\//.test(x.url||""))window.open(x.url,"_blank","noopener");
       var v=Object.assign({},views[uid]||{});v[x.id]=Date.now();
       db.doc("views/"+uid).set({w:v}).catch(function(){});
     };
     r.appendChild(b);
-    if(x.authorId===uid){var d=mk("button","حذف");d.onclick=function(){if(d.dataset.s){db.doc("lectures/"+x.id).delete().catch(function(){})}else{d.dataset.s=1;d.textContent="تأكيد الحذف؟"}};r.appendChild(d)}
+    if(x.authorId===uid){var d=mk("button","Delete");d.onclick=function(){if(d.dataset.s){db.doc("lectures/"+x.id).delete().catch(function(){})}else{d.dataset.s=1;d.textContent="Confirm delete?"}};r.appendChild(d)}
     c.appendChild(r);l.appendChild(c);
   });
 }
@@ -92,20 +92,20 @@ $("add").onclick=function(){$("form").style.display="block";$("t").focus()};
 $("cancel").onclick=function(){$("form").style.display="none"};
 $("save").onclick=async function(){
   var t=$("t").value.trim(),u=$("u").value.trim();
-  if(!t)return note("اكتب عنوان المحاضرة");
-  if(u&&!/^https:\/\//.test(u))return note("الرابط لازم يبدأ بـ https://");
+  if(!t)return note("Enter a lecture title.");
+  if(u&&!/^https:\/\//.test(u))return note("The link must start with https://");
   var id="l"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   try{await db.doc("lectures/"+id).set({title:t,desc:$("d").value.trim(),url:u,authorId:uid,at:Date.now()});
     $("t").value=$("d").value=$("u").value="";$("form").style.display="none";$("note").style.display="none"}
-  catch(e){note("معندكش صلاحية الإضافة. اطلب صلاحية مساهم من صاحب الصفحة.")}
+  catch(e){note("You don't have permission to add lectures. Ask the page owner for contributor access.")}
 };
 $("sub").onclick=async function(){
   try{var r=db.doc("subs/"+uid);if(subs.indexOf(uid)>-1)await r.delete();else await r.set({at:Date.now()})}
-  catch(e){note("معدتش قادر أسجل الاشتراك. اطلب صلاحية من صاحب الصفحة.")}
+  catch(e){note("Couldn't save your subscription. Ask the page owner for access.")}
 };
 (async function(){
   try{var c=await claude.use("db");user=await claude.use("user");db=c;uid=user&&await user.id()}catch(e){}
-  if(!db||!uid){note("افتح الصفحة وإنت مسجل دخول عشان تضيف وتشترك.");$("add").disabled=$("sub").disabled=true;render();return}
+  if(!db||!uid){note("Open this page while signed in to add lectures and subscribe.");$("add").disabled=$("sub").disabled=true;render();return}
   db.collection("lectures").orderBy("at","desc").onSnapshot(function(s){lectures=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});render()});
   db.collection("subs").onSnapshot(function(s){subs=s.docs.map(function(d){return d.id});render()});
   db.collection("views").onSnapshot(function(s){views={};s.docs.forEach(function(d){views[d.id]=(d.data()||{}).w||{}});render()});
